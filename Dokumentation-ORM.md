@@ -20,7 +20,7 @@ Für jede Datenbank-Entität wird eine Entity-Klasse erstellt. Diese Klasse nutz
 - `@Entity(tableName = "kunde")`: Markiert die Klasse als Datenbank-Entität und weist auf die entsprechende Tabelle hin.
 - `@Id`: Kennzeichnet das Primärschlüssel-Feld.
 - `@Column(name = "name")`: Weist auf die entsprechende Spalte in der Datenbank hin.
-- `@JoinColumn(name = "adresse", referencedColumnName = "id")`: Verknüpft die Entität mit einer anderen Tabelle durch eine Fremdschlüsselbeziehung.
+- `@JoinColumn(name = "adresse", referencedColumnName = "id")`: Verknüpft das Attribut mit einer anderen Tabelle durch eine Fremdschlüsselbeziehung.
 
 ### Beispielklasse
 
