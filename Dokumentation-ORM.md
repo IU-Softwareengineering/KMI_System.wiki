@@ -68,6 +68,9 @@ Das Repository bietet folgende Standardmethoden an:
 - `update(T entity)`: Aktualisiert eine bestehende Entität.
 - `delete(ID id)`: Löscht eine Entität anhand ihrer ID.
 
+### Hilfsmethoden
+Um WHERE Bedingungen oder JOIN Anweisungen manuell benutzten zu können, gibt es `.where()` und `.join()` Methoden. Diese können bei allen `find...()` Methoden benutzt werden.
+
 ### Beispiel: Einfache Abfrage
 
 ```java
@@ -80,6 +83,11 @@ KundeEntity kundeEntity = kundeRepository.findById(2).findOne();
 KundeEntity kundeEntity = new KundeEntity();
 kundeEntity.setName("Kunde");
 kundeRepository.insert(kundeEntity);
+```
+
+### Beispiel: Find mit where
+```java
+AdresseEntity adresseEntity = adresseRepository.findAll().where("stadt", "Berlin");
 ```
 
 ## 6. Verwendung von Java Dynamic Proxy
