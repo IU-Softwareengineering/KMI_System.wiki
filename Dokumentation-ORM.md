@@ -1,7 +1,5 @@
 # ORM Dokumentation
 
-## Was ist ein ORM und wieso nutzt man es?
-Object-Relational Mapping (ORM) ist eine Technik, um Daten zwischen objektorientierten Programmiersprachen und relationalen Datenbanken zu konvertieren. Es ermöglicht Entwicklern, Datenbankoperationen durchzuführen, ohne direkten SQL-Code schreiben zu müssen. Dadurch wird der Code sauberer, wartbarer und sicherer vor SQL-Injection-Angriffen.
 
 ## 1. Datenbankverbindung konfigurieren
 Tragt euren Nutzernamen und Ihr Passwort in die `DatabaseConnection` Klasse ein, um die Verbindung zur Datenbank herzustellen.
