@@ -82,7 +82,7 @@ kundeEntity.setName("Kunde");
 kundeRepository.insert(kundeEntity);
 ```
 
-## 6. Advanced: Verwendung von Java Dynamic Proxy
+## 6. Verwendung von Java Dynamic Proxy
 
 Das ORM nutzt Java Dynamic Proxy, um Interface-Methoden in funktionierende Methoden umzuwandeln. Definiere dazu eine Methode im jeweiligen Interface:
 
