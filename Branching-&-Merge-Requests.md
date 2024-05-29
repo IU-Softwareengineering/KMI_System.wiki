@@ -9,7 +9,9 @@ Für den Entwickler sind vorrangig seine Feature-Branches (hier grün) relevant.
 # Merge-Requests
 ## Workflow
 1. **Assignee** zuweisen: *Wer ist zuständig?/Wer merged?*
-2. **Reviewer**: *Wer überprüft den Code?* 
+   - selber zuweisen -> selber mergen
+   - Git-Admin zuweisen -> dieser merged
+2. **Reviewer**: *Wer überprüft den Code?* (mindestens 1 Person)
    - Reviewer ist aus einer anderen Gruppe
    - Bestätigung des Reviewers ist **zwingend notwendig**
 5. **Titel**: Kurzer verständlicher Titel (zb: *UI: Speichern-Button gefixt*)
@@ -18,4 +20,5 @@ Für den Entwickler sind vorrangig seine Feature-Branches (hier grün) relevant.
 
 **Ein MR wird gemerged wenn, ...**
 1. Target-Branch `dev` ist
+3. obige Bedinungen erfüllt sind
 2. Review OK ist
