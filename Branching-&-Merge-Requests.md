@@ -1,5 +1,6 @@
 # Branching
-Das Branching-Modell ist eine modifizierte Form vom [Git-Flow-Workflow](https://www.atlassian.com/de/git/tutorials/comparing-workflows/gitflow-workflow). Dieses Modell verzichtet auf `release`. Die Releases werden im `master` und nicht im `release` getaggt und gebuilded.  
+Das Branching-Modell ist eine modifizierte Form vom [Git-Flow-Workflow](https://www.atlassian.com/de/git/tutorials/comparing-workflows/gitflow-workflow). Dieses Modell verzichtet auf `release`. Die Releases werden im `master` und nicht im `release` getaggt und gebuilded.
+Nur `hotfix`-Branches werden vom `master` abgezweigt und wieder in diesen gemerged (und später auch in den `dev`).   
 Folgende Abbildung veranschaulicht den Workflow:
 
 <img src="https://wac-cdn.atlassian.com/dam/jcr:34c86360-8dea-4be4-92f7-6597d4d5bfae/02%20Feature%20branches.svg?cdnVersion=1746" alt="branching-graph" width="500"/>
