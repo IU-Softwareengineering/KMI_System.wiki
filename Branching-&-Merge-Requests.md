@@ -23,3 +23,7 @@ Für den Entwickler sind vorrangig seine Feature-Branches (hier grün) relevant.
 1. Target-Branch `dev` ist
 3. obige Bedinungen erfüllt sind
 2. Review OK ist
+
+
+# Netbeans Git-Integration
+Eine offizielle und detaillierte Anleitung für die Git-Integration ist [hier (netbeans.apache.org)](https://netbeans.apache.org/tutorial/main/kb/docs/ide/git/) zu finden 
