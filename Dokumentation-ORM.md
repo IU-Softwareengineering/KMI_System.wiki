@@ -6,8 +6,9 @@ Tragt euren Nutzernamen und Ihr Passwort in die `DatabaseConnection` Klasse ein,
 
 ```java
 public class DatabaseConnection {
-    private String username = "yourUsername";
-    private String password = "yourPassword";
+    private static final String URL = "jdbc:mysql://159.69.241.119:3306/dev<YOUR_DEV_NUMBER>_db";
+    private static final String USER = "dev<YOUR_DEV_NUMBER>";
+    private static final String PASSWORD = "dev<YOUR_DEV_NUMBER>_password";
 }
 ```
 
@@ -16,9 +17,9 @@ public class DatabaseConnection {
 Für jede Datenbank-Entität wird eine Entity-Klasse erstellt. Diese Klasse nutzt folgende Annotationen:
 
 - `@Entity(tableName = "kunde")`: Markiert die Klasse als Datenbank-Entität und weist auf die entsprechende Tabelle hin.
-- `@Id`: Kennzeichnet das Primärschlüssel-Feld.
+- `@Id(name = "name")`: Kennzeichnet das Primärschlüssel-Feld. Name ist der Spaltenname in der Datenbank.
 - `@Column(name = "name")`: Weist auf die entsprechende Spalte in der Datenbank hin.
-- `@JoinColumn(name = "adresse", referencedColumnName = "id")`: Verknüpft das Attribut mit einer anderen Tabelle durch eine Fremdschlüsselbeziehung.
+- `@JoinColumn(name = "adresse_nr", referencedColumnName = "adresse_nr")`: Verknüpft das Attribut mit einer anderen Tabelle durch eine Fremdschlüsselbeziehung.
 
 ### Beispielklasse
 
@@ -26,13 +27,13 @@ Für jede Datenbank-Entität wird eine Entity-Klasse erstellt. Diese Klasse nutz
 @Entity(tableName = "kunde")
 public class KundeEntity {
 
-    @Id
+    @Id(name = "kunden_nr")
     private int id;
 
     @Column(name = "name")
     private String name;
 
-    @JoinColumn(name = "adresse", referencedColumnName = "id")
+    @JoinColumn(name = "adresse_nr", referencedColumnName = "adresse_nr")
     private AdresseEntity adresse;
 
     // Getter und Setter
@@ -44,7 +45,7 @@ public class KundeEntity {
 Für jede Entität wird ein Repository-Interface erstellt. Dieses Interface dient als Abstraktionsebene für Datenbankoperationen und ermöglicht es, CRUD-Operationen (Create, Read, Update, Delete) durchzuführen.
 
 ```java
-public interface KundeRepository extends Repository<KundeEntity, Integer> {
+public interface KundeRepository extends Repository<KundeEntity, String> {
 }
 ```
 
@@ -72,7 +73,7 @@ Um WHERE Bedingungen oder JOIN Anweisungen manuell benutzten zu können, gibt es
 ### Beispiel: Einfache Abfrage
 
 ```java
-KundeEntity kundeEntity = kundeRepository.findById(2).findOne();
+KundeEntity kundeEntity = kundeRepository.findById("2").findOne();
 ```
 
 ### Beispiel: Einfügen einer neuen Entität
@@ -93,7 +94,7 @@ AdresseEntity adresseEntity = adresseRepository.findAll().where("stadt", "Berlin
 Das ORM nutzt Java Dynamic Proxy, um Interface-Methoden in funktionierende Methoden umzuwandeln. Definiere dazu eine Methode im jeweiligen Interface:
 
 ```java
-public interface KundeRepository extends Repository<KundeEntity, Integer> {
+public interface KundeRepository extends Repository<KundeEntity, String> {
     public KundeEntity findByName(String name);
 }
 ```
