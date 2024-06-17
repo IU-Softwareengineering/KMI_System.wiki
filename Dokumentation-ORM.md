@@ -21,6 +21,8 @@ Für jede Datenbank-Entität wird eine Entity-Klasse erstellt. Diese Klasse nutz
 - `@Column(name = "name")`: Weist auf die entsprechende Spalte in der Datenbank hin.
 - `@JoinColumn(name = "adresse_nr", referencedColumnName = "adresse_nr")`: Verknüpft das Attribut mit einer anderen Tabelle durch eine Fremdschlüsselbeziehung.
 
+**:warning: Achtung: Jede Entity-Klasse <ins>MUSS</ins> einen No-Args-Konstruktor beinhalten.** 
+
 ### Beispielklasse
 
 ```java
@@ -35,6 +37,10 @@ public class KundeEntity {
 
     @JoinColumn(name = "adresse_nr", referencedColumnName = "adresse_nr")
     private AdresseEntity adresse;
+
+    //No-Args-Konstruktor <-- Wird benötigt
+    public KundeEntity(){
+    }
 
     // Getter und Setter
 }
