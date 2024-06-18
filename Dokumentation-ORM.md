@@ -20,6 +20,7 @@ Für jede Datenbank-Entität wird eine Entity-Klasse erstellt. Diese Klasse nutz
 - `@Id(name = "name")`: Kennzeichnet das Primärschlüssel-Feld. Name ist der Spaltenname in der Datenbank.
 - `@Column(name = "name")`: Weist auf die entsprechende Spalte in der Datenbank hin.
 - `@JoinColumn(name = "adresse_nr", referencedColumnName = "adresse_nr")`: Verknüpft das Attribut mit einer anderen Tabelle durch eine Fremdschlüsselbeziehung.
+- `@CompositeKey(keyColumns = {"lager_id", "artikel_nr"})`: Definiert den zusammengesetzten Primärschlüssel
 
 **:warning: Achtung: Jede Entity-Klasse <ins>MUSS</ins> einen No-Args-Konstruktor beinhalten.** 
 
@@ -40,6 +41,29 @@ public class KundeEntity {
 
     //No-Args-Konstruktor <-- Wird benötigt
     public KundeEntity(){
+    }
+
+    // Getter und Setter
+}
+```
+
+### Beispiel für zusammengesetzte Primärschlüssel
+```java
+@Entity(tableName = "lagerbestand")
+@CompositeKey(keyColumns = {"lager_id", "artikel_nr"})
+public class Lagerbestand {
+
+    @Id(name = "artikel_nr")
+    private String artikelNr;
+
+    @Id(name = "lager_nr")
+    private String lagerNr;
+
+    @Column(name = "menge")
+    private int mengge;
+
+    //No-Args-Konstruktor <-- Wird benötigt
+    public Lagerbestand(){
     }
 
     // Getter und Setter
@@ -93,6 +117,15 @@ kundeRepository.insert(kundeEntity);
 ### Beispiel: Find mit where
 ```java
 AdresseEntity adresseEntity = adresseRepository.findAll().where("stadt", "Berlin");
+```
+
+### Beispiel: Zusammengesetzte Primärschlüssel
+```java
+LagerbestandRepository lagerbestandRepository = RepositoryProxy.newInstance(LagerbestandRepository.class);
+Map<String, Object> compositeKeys = new HashMap<>();
+compositeKeys.put("artikel_nr", "1");
+compositeKeys.put("lager_nr", "1");
+Lagerbestand lagerbestand = lagerbestandRepository.findById(compositeKeys).findOne();
 ```
 
 ## 6. Verwendung von Java Dynamic Proxy
